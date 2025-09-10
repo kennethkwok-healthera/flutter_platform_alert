@@ -137,14 +137,15 @@ class FlutterPlatformAlertPlugin : FlutterPlugin, MethodCallHandler, ActivityAwa
 
   @RequiresApi(Build.VERSION_CODES.LOLLIPOP_MR1)
   private fun getDialogStyle(): Int {
-    if (this.context != null) {
-      val nightModeFlags: Int = this.context!!.resources.configuration.uiMode and
-              Configuration.UI_MODE_NIGHT_MASK
-      when (nightModeFlags) {
-        Configuration.UI_MODE_NIGHT_NO -> return android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
-      }
-    }
-    return android.R.style.Theme_DeviceDefault_Dialog_Alert
+    // if (this.context != null) {
+    //   val nightModeFlags: Int = this.context!!.resources.configuration.uiMode and
+    //           Configuration.UI_MODE_NIGHT_MASK
+    //   when (nightModeFlags) {
+    //     Configuration.UI_MODE_NIGHT_NO -> return android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
+    //   }
+    // }
+    // return android.R.style.Theme_DeviceDefault_Dialog_Alert
+    return R.style.AlertDialogCustom
   }
 
   override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
